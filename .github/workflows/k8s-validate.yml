@@ -1,0 +1,17 @@
+name: k8s-validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  kubeconform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install kubeconform
+        run: |
+          curl -sL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+      - name: Validate manifests
+        run: ./kubeconform -strict -summary k8s/
